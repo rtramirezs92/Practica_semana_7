@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Practica_semana_7.Models.Vecino>
+
+@{
+    ViewData["Title"] = "Vecinos Registrados";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (TempData["Mensaje"] is string msg)
+{
+    <div class="alert alert-success" role="alert">@msg</div>
+}
+
+<p>
+    <a asp-controller="Vecinos" asp-action="Create" class="btn btn-primary">+ Nuevo Registro de Vecino</a>
+</p>
+
+@if (!Model.Any())
+{
+    <p>No hay vecinos registrados todavia</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Identificacion</th>
+                <th>Nombre</th>
+                <th>Apellidos</th>
+                <th>Telefono</th>
+                <th>Correo Electronico</th>
+                <th>Genero</th>
+                <th>Edad</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var l in Model)
+            {
+                <tr>
+                    <td>@l.Id</td>
+                    <td>@l.Identificacion</td>
+                    <td>@l.Nombre</td>
+                    <td>@l.Apellidos</td>
+                    <td>@l.Telefono</td>
+                    <td>@l.Email</td>
+                    <td>@l.Genero</td>
+                    <td>@l.Edad</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
